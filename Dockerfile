@@ -2,7 +2,7 @@
 # SecureCloud - Trivy Container Scanner Image (from GitHub)
 # ==========================================================
 
-FROM golang:1.22-alpine AS build
+FROM golang:1.25-alpine AS build
 
 LABEL maintainer="SecureCloud <SecureCloud_PWN>"
 LABEL org.opencontainers.image.source="https://github.com/thaadur/trivy"
@@ -39,7 +39,7 @@ RUN go build -o /usr/local/bin/trivy ./cmd/trivy || \
 # ==========================================================
 # Runtime stage
 # ==========================================================
-FROM alpine:3.22.1
+FROM alpine:3.22.2
 
 LABEL maintainer="SecureCloud <SecureCloud_PWN>"
 LABEL description="SecureCloud Trivy runtime image with preloaded vulnerability DB"
